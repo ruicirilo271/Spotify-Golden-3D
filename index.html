@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Spotify Golden 3D Super Deus v12</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body class="golden-v11">
+  <div class="bg-orbs"><span></span><span></span><span></span><span></span></div>
+
+  <header class="hero">
+    <div class="brand-3d">
+      <div class="logo-disc">♫</div>
+      <div>
+        <p class="eyebrow">SpotifyScraper · YouTube · Letras · Golden 3D</p>
+        <h1>Spotify Golden <b>Super Deus</b></h1>
+        <p class="hero-text">Pesquisa músicas, álbuns, artistas e playlists. Carrega faixas completas para a fila, usa previews oficiais quando existirem e abre YouTube com alternativas.</p>
+      </div>
+    </div>
+    <div class="status-card" id="statusCard">
+      <span class="pulse"></span>
+      <strong>A verificar motor...</strong>
+      <small>SpotifyScraper / YouTube API</small>
+    </div>
+  </header>
+
+  <main class="app-shell">
+    <section class="command-center glass-gold golden-frame">
+      <div class="search-grid">
+        <div class="field-wrap">
+          <label for="searchInput">Pesquisa ou link Spotify</label>
+          <input id="searchInput" type="text" placeholder="Ex: Bom Som, RapCaviar, Adele Hello, link de playlist/álbum..." autocomplete="off" />
+        </div>
+        <div class="field-wrap small">
+          <label for="typeSelect">Tipo</label>
+          <select id="typeSelect">
+            <option value="track,album,artist,playlist">Tudo</option>
+            <option value="track">Músicas</option>
+            <option value="album">Álbuns</option>
+            <option value="playlist">Playlists</option>
+            <option value="artist">Artistas</option>
+            <option value="show,episode">Podcasts</option>
+          </select>
+        </div>
+        <button id="searchBtn" class="gold-btn big">Pesquisar</button>
+      </div>
+
+      <div class="featured-block golden-frame-soft">
+        <div class="section-title-row">
+          <div>
+            <p class="eyebrow">Playlists oficiais</p>
+            <h2>Playlists Super Deus</h2>
+          </div>
+          <small>Botões por URL oficial Spotify. Ao clicar, carrega as faixas para a fila.</small>
+        </div>
+        <div class="playlist-grid">
+          <button class="playlist-chip" data-name="Today's Top Hits" data-url="https://open.spotify.com/playlist/37i9dQZF1DXcBWIGoYBM5M">
+            <span>🔥</span><b>Today's Top Hits</b><small>Spotify editorial</small>
+          </button>
+          <button class="playlist-chip" data-name="Top 50 — Global" data-url="https://open.spotify.com/playlist/37i9dQZEVXbMDoHDwVN2tF">
+            <span>🌍</span><b>Top 50 — Global</b><small>Atualização diária</small>
+          </button>
+          <button class="playlist-chip" data-name="Top 50 — USA" data-url="https://open.spotify.com/playlist/37i9dQZEVXbLRQDuF5jeBp">
+            <span>🇺🇸</span><b>Top 50 — USA</b><small>Atualização diária</small>
+          </button>
+          <button class="playlist-chip" data-name="Top Songs — Global" data-url="https://open.spotify.com/playlist/37i9dQZEVXbNG2KDcFcKOF">
+            <span>🏆</span><b>Top Songs — Global</b><small>Atualização semanal</small>
+          </button>
+        </div>
+      </div>
+
+      <div class="quick-row">
+        <button class="chip" data-demo="Bom Som" data-types="playlist">Bom Som</button>
+        <button class="chip" data-demo="Michael Jackson Beat It" data-types="track">Michael Jackson · Beat It</button>
+        <button class="chip" data-demo="Olivia Rodrigo" data-types="track">Olivia Rodrigo</button>
+        <button class="chip" data-demo="OK Computer" data-types="album">OK Computer</button>
+        <button class="chip" data-demo="RapCaviar" data-types="playlist">RapCaviar</button>
+      </div>
+
+      <div class="notice golden-notice" id="noticeBox">
+        Dica: se uma playlist pública não aparecer pelo nome, cola o link dela uma vez. Os botões oficiais carregam por URL direta e não dependem da pesquisa.
+      </div>
+    </section>
+
+    <section class="dashboard">
+      <aside class="side-panel glass-gold golden-frame">
+        <h2>Biblioteca</h2>
+        <div class="tabs">
+          <button class="tab active" data-tab="results">Resultados</button>
+          <button class="tab" data-tab="queue">Fila</button>
+          <button class="tab" data-tab="favorites">Favoritos</button>
+          <button class="tab" data-tab="history">Histórico</button>
+        </div>
+        <div class="export-row">
+          <button id="jsonBtn" class="mini-btn">JSON</button>
+          <button id="csvBtn" class="mini-btn">CSV</button>
+          <button id="clearBtn" class="mini-btn danger">Limpar</button>
+        </div>
+        <div id="listView" class="list-view"></div>
+      </aside>
+
+      <section class="now-panel glass-gold golden-frame now-panel-v11">
+        <div class="cover-stage">
+          <div class="vinyl"></div>
+          <img id="coverImg" src="" alt="Capa" />
+          <div class="cover-fallback" id="coverFallback">GOLDEN<br>PLAYER</div>
+        </div>
+        <div class="track-meta">
+          <p class="eyebrow" id="sourceLabel">À espera de música</p>
+          <h2 id="trackTitle">Escolhe uma música</h2>
+          <h3 id="trackArtist">Spotify Golden Super Deus</h3>
+          <p id="trackAlbum">O player principal está no rodapé dourado.</p>
+        </div>
+        <div class="super-eq v11-eq" aria-hidden="true">
+          <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <!-- Áudio invisível: sem controls para nunca aparecer o player cinzento do browser -->
+  <audio id="audioPlayer" preload="none"></audio>
+
+  <section class="youtube-box-v8 youtube-box-v11 golden-frame" id="youtubeBox" aria-label="YouTube Super Deus">
+    <div class="youtube-head">
+      <div>
+        <strong>YouTube Super Deus</strong>
+        <small>Se o iframe bloquear, usa alternativas ou abre direto no YouTube.</small>
+      </div>
+      <div class="youtube-head-actions">
+        <a id="youtubeDirect" target="_blank" rel="noopener">Abrir direto</a>
+        <button id="youtubeCloseBtn" class="v8-icon-btn" title="Fechar YouTube">✕</button>
+      </div>
+    </div>
+    <div id="youtubeFrameWrap" class="youtube-frame empty">Clica em YouTube no player dourado.</div>
+    <div id="youtubeAlts" class="youtube-alts"></div>
+    <div id="youtubeCards" class="youtube-cards"></div>
+  </section>
+
+  <aside class="lyrics-panel-v8 lyrics-panel-v11 lyrics-panel-v12 golden-frame" id="lyricsPanel" aria-label="Letras Super Deus">
+    <div class="lyrics-head">
+      <div>
+        <strong>Letras Super Deus</strong>
+        <small id="lyricsMeta">Escolhe uma música</small>
+      </div>
+      <button id="lyricsCloseBtn" class="v8-icon-btn" title="Fechar letras">✕</button>
+    </div>
+    <div id="lyricsText" class="lyrics-text-v12">Clica em Letra no player dourado para procurar letras.</div>
+  </aside>
+
+  <footer class="bottom-player-v8 bottom-player-v11 golden-frame" id="bottomPlayer">
+    <div class="v8-cover mini-cover">
+      <img id="miniCover" alt="Capa pequena" />
+      <span>♫</span>
+    </div>
+
+    <div class="v8-meta mini-meta">
+      <div class="v8-title-row">
+        <strong id="miniTitle">Nada a tocar</strong>
+        <small id="miniArtist">Escolhe uma música, álbum ou playlist</small>
+      </div>
+      <div class="preview-line">
+        <span id="previewTime">0:00</span>
+        <input id="previewProgress" type="range" min="0" max="100" value="0" step="0.1" aria-label="Progresso do preview" />
+        <span id="previewDuration">0:00</span>
+      </div>
+    </div>
+
+    <div class="v8-controls">
+      <button id="prevBtn" class="v8-icon-btn" title="Anterior">⏮</button>
+      <button id="playPreviewBtn" class="v8-main-btn" title="Tocar preview Spotify">▶ Preview</button>
+      <button id="nextBtn" class="v8-icon-btn" title="Seguinte">⏭</button>
+    </div>
+
+    <div class="v8-actions">
+      <button id="youtubeBtn" class="v8-pill-btn yt" title="Abrir YouTube">YouTube</button>
+      <button id="lyricsBtn" class="v8-pill-btn" title="Ver letra">Letra</button>
+      <button id="favBtn" class="v8-icon-btn star" title="Favorito">☆</button>
+    </div>
+
+    <div class="v8-bars mini-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+  </footer>
+
+  <script src="/script.js"></script>
+</body>
+</html>
